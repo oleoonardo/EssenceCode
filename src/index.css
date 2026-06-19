@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* System fonts - no external dependencies for critical path */
+html {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* ── Accessible fonts (lazy loaded, non-critical) ───────────── */
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/fonts/OpenDyslexic-Regular.otf')
+       format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/fonts/OpenDyslexic-Bold.otf')
+       format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.0.0/files/atkinson-hyperlegible-latin-400-normal.woff2')
+       format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.0.0/files/atkinson-hyperlegible-latin-700-normal.woff2')
+       format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Animações ───────────────────────────────────────────────── */
+
+@theme {
+  --animate-float: float 3s ease-in-out infinite;
+
+  /* ── Cores da marca ─────────────────────────────────────────── */
+  --color-brand-bg:     #0F172A;
+  --color-brand-blue:   #0583FC;
+  --color-brand-yellow: #F0CA62;
+  --color-brand-card:   #F8FAFC;
+  --color-brand-purple: #8465A0;
+  --color-brand-teal:   #4D96BF;
+  --color-brand-dark:   #111827;
+  --color-brand-box:    #1E1B3A;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── Variáveis base ──────────────────────────────────────────── */
+
+:root {
+  --text-scale:      1;
+  --line-height:     1.5;
+  --letter-spacing:  normal;
+}
+
+html {
+  font-size:      calc(var(--text-scale) * 16px);
+  line-height:    var(--line-height);
+  letter-spacing: var(--letter-spacing);
+}
+
+/* ── Fontes acessíveis ───────────────────────────────────────── */
+
+html.font-dyslexia,
+html.font-dyslexia * {
+  font-family: 'OpenDyslexic', -apple-system, sans-serif !important;
+}
+
+html.font-legivel,
+html.font-legivel * {
+  font-family: 'Atkinson Hyperlegible', 'Segoe UI', -apple-system, sans-serif !important;
+}
+
+/* ── Reduzir estímulos ───────────────────────────────────────── */
+
+html.reduced-stimuli *,
+html.reduced-stimuli *::before,
+html.reduced-stimuli *::after {
+  animation-duration:        0.01ms !important;
+  animation-iteration-count: 1      !important;
+  transition-duration:       0.01ms !important;
+}
+
+/* Honra a preferência do sistema operacional por padrão (WCAG 2.3.3 / COGA).
+   O usuário ainda pode forçar o desligamento pelo toggle "Reduzir estímulos". */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+    scroll-behavior:           auto    !important;
+  }
+}
+
+/* ── Modo foco ───────────────────────────────────────────────── */
+
+html.focus-mode .decorative { display: none !important; }
+
+/* ── Destacar títulos ────────────────────────────────────────── */
+
+html.destacar-titulos h1,
+html.destacar-titulos h2,
+html.destacar-titulos h3,
+html.destacar-titulos h4 {
+  outline: 2px solid #F0CA62 !important;
+  outline-offset: 4px !important;
+  border-radius: 4px !important;
+}
+
+/* ── Módulos de cor ──────────────────────────────────────────── */
+
+/* Alto contraste: texto #FFF sobre #000, bordas brancas nos interativos */
+html.high-contrast body                { background-color: #000000 !important; }
+html.high-contrast                     { color: #FFFFFF !important; }
+html.high-contrast input,
+html.high-contrast textarea,
+html.high-contrast button,
+html.high-contrast [role="switch"],
+html.high-contrast a                   { border-width: 2px !important; border-color: #FFFFFF !important; }
+
+/* Os filtros são aplicados em #root (a árvore da aplicação), e NÃO em <html>.
+   Assim o widget de acessibilidade, a guia e a máscara de leitura — que são
+   renderizados via portal em document.body, fora de #root — não são invertidos
+   nem deslocados (filter em um ancestral quebra position: fixed dos descendentes). */
+
+/* Contraste escuro: reforça escuridão e aumenta contraste */
+html.cor-escuro body                   { background-color: #000000 !important; }
+html.cor-escuro #root                  { filter: brightness(0.9) contrast(1.3); }
+
+/* Contraste claro: inverte o tema para fundo branco */
+html.cor-claro #root                   { filter: invert(1) hue-rotate(180deg); }
+html.cor-claro #root img,
+html.cor-claro #root video,
+html.cor-claro #root svg               { filter: invert(1) hue-rotate(180deg); }
+
+/* Monocromático: remove toda a cor */
+html.cor-mono #root                    { filter: grayscale(100%); }
+
+/* Saturação reduzida: tons suaves, menos estímulo sensorial */
+html.cor-saturado #root                { filter: saturate(30%); }
